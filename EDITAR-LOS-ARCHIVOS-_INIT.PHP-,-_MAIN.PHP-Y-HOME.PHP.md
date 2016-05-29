@@ -1,63 +1,4 @@
-### 1.- Elegir plantilla en bootstrap  
-
-# 1.-Putty  
-https://github.com/MARIAEL/PROCESSWIRE-PUTTY#descargar-putty  
-Para windows usar putty [video](https://youtu.be/lxKQ3Sq47mc)  
-
-#2.- Terminal crear web.  
-Preparación del entorno, esto se hace únicamente la primera vez.   
-```sh
-# Debemos asegurarnos de estar en la ruta correcta (/home/bitnami), vamos a comprobarlo
-$ cd   
-$ pwd          #debemos estar en /home/bitnami
-
-# Descargamos una sola vez el script para crear la estructura de la web y BD
-$ wget https://raw.githubusercontent.com/manviny/EC2/master/PwScripts.sh && sudo chmod +x PwScripts.sh  && ./PwScripts.sh
-```
-###Estos son los pasos que seguimos cada vez que queramos crear una web.
-```sh
-# Ahora podemos crear una nueva web con: sudo ./creaPW.sh seguido de nombreWeb y DBpass (dbpass es mi contraseña de bitnami)
-$ sudo ./creaPW.sh miweb dbpass  
-```  
-
-#3.- Configurar desde el navegador  
-
-Ahora tenemos la web disponible para configurar  
-1. Ir al navegador y ponemos la url: usuario.bitnamiapp.com/miweb    
-2. Rellenamos los datos de la base de datos **DB Name**, **DB USer** y **DB Pass** con los datos generados en el script anterior (están en la pantalla de putty).  
-3. **Default Time Zone** seleccionamos Europe/Madrid  
-4. Pasamos a la siguiente pantalla y en **Admin Login URL** ponemos **admin**  
-5. En **User**, **Password**,  **mail**, ponemos nuestros datos para poder acceder al administrador   
-6. (Pe. User: minombre; Pass:exclusive; Email: el de gmail)  
-6. Volver al terminal y escribir ```sudo ./finalizaPW.sh miweb```   
-
-
-**Para BORRAR una web** ```sudo ./borraPW.sh miweb``` (USAR ESTE COMANDO CON PRECAUCIÓN porque nos borraría toda la web con sus archivos, fotos, etc.  )   
-
-### Si nos aparece el aviso en rojo "This request ... to be forged"
-```sh
-# Abrir config.php  
-
-$ cd ./apps/miweb/htdocs/site
-$ sudo nano config.php  
-
-# al final del texto poner
-
-  $config->protectCSRF = false;  
-  
-# Para guardar Ctrl+X y luego Y+enter  
-
-```
-
-###Instalar Angular con un HTML mínimo  
-  
-1. Módulos > nuevo > nombre de la clase > Pages2JSON     
-2. Pegar este código (**Pages2JSON**) en nuestra web  
-3. En cada plantilla (pe. home.php) debemos editarla y en la última pestaña (Pages2JSON) indicarle que campos serán visibles  
- 
-Editar las siguientes páginas como sigue:  
-
-**_init.php**  
+### Editar _init.php  
 
 ```php
 <html>
@@ -69,7 +10,7 @@ Editar las siguientes páginas como sigue:
   </head>
   <body ng-app="myApp">
 ```
-**home.php**  
+### Editar home.php   
 
 ```php
 <script>
@@ -82,7 +23,7 @@ Editar las siguientes páginas como sigue:
 	<h1>hi there {{page.title}}</h1>
 </div>
 ```
-**_main.php**  
+### Editar _main.php**  
 
 ```php
   </body>
@@ -90,16 +31,10 @@ Editar las siguientes páginas como sigue:
 ```  
 
 
-## Conectar sublime text con servidor creado con bitnami [video](https://youtu.be/mAgvZ-dyPWQ)
 
 
-## Script para instalar web en servidor creado con bitnami [enlace](https://processwire.com/talk/topic/9858-script-to-create-new-pw-in-bitnami-stack/)
 
-## Preparar sublime text para acceder a los ficheros de nuestra web en AWS
-1. Descarga la llave .ppk desde nuestra consola de bitnami (servidor > manage > connect)
-
-## Arrastrar a sublime text los ficheros que necesitamos para nuestra nueva web.
-1. Arrastramos la carpeta templates hasta sublime text  C:/bitnami/processwire/apps/processwire/htdocs/site/templates   
+  
 
 ## Preparamos la cabecera y pie compartido en todas las páginas
 1. Borramos el contenido de _init.php, _main.php y home.php   
@@ -166,10 +101,10 @@ Poner el contenido de https://github.com/manviny/processgular/tree/master
 	<button ng-click="saluda()">saluda</button>
 </div>
  ```
-
-#4.- Crear campos (instalar módulos)  
-#5.- Crear plantilla  
-#6.- Crear páginas  
-#7.- Conectar Sublime text  
-#8.- Crear código plantilla    
+###Instalar Angular con un HTML mínimo  
+  
+1. Módulos > nuevo > nombre de la clase > Pages2JSON     
+2. Pegar este código (**Pages2JSON**) en nuestra web  
+3. En cada plantilla (pe. home.php) debemos editarla y en la última pestaña (Pages2JSON) indicarle que campos serán visibles  
+     
 
